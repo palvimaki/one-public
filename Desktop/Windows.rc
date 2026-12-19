@@ -1,0 +1,19 @@
+#include <windows.h>
+
+// WindowsRidge.png was scaled with sips -Z 72 from Apple/Assets/Ridge.png.
+201 RCDATA "WindowsRidge.png"
+
+202 DIALOGEX 0, 0, 345, 257
+STYLE WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_VISIBLE | DS_SETFONT | DS_CENTER
+CAPTION "One Public"
+FONT 10, "Segoe UI"
+BEGIN
+    LTEXT           "", 301, 12, 9, 321, 29
+    EDITTEXT        302, 12, 38, 321, 43, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    PUSHBUTTON      "Ask", 303, 12, 86, 73, 18
+    LTEXT           "", 304, 90, 89, 243, 15
+    EDITTEXT        305, 12, 109, 321, 110, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    PUSHBUTTON      "Copy all", 306, 12, 227, 67, 19
+    PUSHBUTTON      "Apply", 307, 151, 227, 105, 19
+    PUSHBUTTON      "Close", IDCANCEL, 266, 227, 67, 19
+END

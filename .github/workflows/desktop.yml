@@ -1,0 +1,63 @@
+name: Desktop
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: Scripts/test.sh core
+      - run: Scripts/build-mac.sh
+      - name: Check both architectures and run a recovery test
+        run: |
+          app=".build/One Public.app"
+          bin="$app/Contents/MacOS/OnePublic"
+          archs=$(xcrun lipo -archs "$bin")
+          [[ " $archs " == *" arm64 "* && " $archs " == *" x86_64 "* ]]
+          codesign --verify --deep --strict "$app"
+          "$bin" --self-test
+          Scripts/test.sh app "$app"
+
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y pkg-config libx11-dev libxft-dev
+      - name: Build and test without a display
+        run: |
+          mkdir -p .build
+          Desktop/build-linux.sh .build/OnePublic
+          flags=(-std=c++17 -Wall -Wextra -Wpedantic)
+          c++ "${flags[@]}" Tests/Linux.cpp Desktop/One.cpp $(pkg-config --cflags --libs x11 xft) -o .build/linux-test
+          .build/linux-test
+          c++ "${flags[@]}" -g -fsanitize=address,undefined -fno-sanitize-recover=all Tests/Portable.cpp Desktop/One.cpp -o .build/portable
+          .build/portable .build
+          LC_ALL=missing_LOCALE.UTF-8 .build/portable .build
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and test with Visual Studio
+        shell: cmd
+        run: |
+          set "findvs=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
+          for /f "usebackq tokens=*" %%i in (`"%findvs%" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "vs=%%i"
+          if not defined vs exit /b 1
+          call "%vs%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          call Desktop\build-windows.cmd || exit /b 1
+          call Desktop\build-windows.cmd --test || exit /b 1
+          Desktop\.build\WindowsTests.exe || exit /b 1
+          cl /nologo /std:c++17 /EHsc /utf-8 /W4 /Fe:Desktop\.build\Portable.exe Tests\Portable.cpp Desktop\One.cpp || exit /b 1
+          Desktop\.build\Portable.exe Desktop\.build || exit /b 1
