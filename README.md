@@ -2,6 +2,10 @@
 
 A native plain text editor for Mac, Windows and Linux. Start typing, close the window and come back later. One Public saves your drafts and their history on this computer. Writing, search, undo and word counts work offline without an account.
 
+[Download the desktop builds](https://github.com/palvimaki/one-public/releases) · [Windows test checklist](Desktop/Windows.md#native-checks) · [Linux requirements](Desktop/Linux.md)
+
+> **Windows testing is still needed on both x64 and Arm64.** The x64 download passed a basic editing and saving test under Wine on Linux. The Arm64 download has been compiled only. Please try the [desktop checks](Desktop/Windows.md#native-checks) on a Windows machine with sample text before relying on either build.
+
 ![One Public on macOS with a sample draft about a frozen lake](Docs/Writing.png)
 
 ## Build and run
