@@ -1,14 +1,19 @@
 # One
 
-A native plain text editor for Mac, Windows and Linux. Start typing, close the window and come back later. One Public saves your drafts and their history on this computer. Writing, search, undo and word counts work offline without an account.
+**[Download One 1.1 · Latest desktop preview](https://github.com/palvimaki/one-public/releases/tag/v1.1.0-pre.1)** · [All versions](https://github.com/palvimaki/one-public/releases)
 
-[Download the desktop builds](https://github.com/palvimaki/one-public/releases) · [Windows test checklist](Desktop/Windows.md#native-checks) · [Linux requirements](Desktop/Linux.md)
+One is a native plain text editor for Mac, Windows and Linux. Start typing, close the window and pick up where you left off. One saves drafts and their history on your computer.
+
+- **Basic editing works offline.** Write, save, search, undo, restore earlier drafts and count words without an account or internet access.
+- **AI features require a connection to a model.** For answers and suggested edits, [configure a helper](#optional-assistant) that connects to a local or hosted model. One includes no model. A hosted model needs internet access.
 
 > **Windows testing is still needed on both x64 and Arm64.** The x64 download passed a basic editing and saving test under Wine on Linux. The Arm64 download has been compiled only. Please try the [desktop checks](Desktop/Windows.md#native-checks) on a Windows machine with sample text before relying on either build.
 
 ![One Public on macOS with a sample draft about a frozen lake](Docs/Writing.png)
 
 ## Build and run
+
+See the [Windows test checklist](Desktop/Windows.md#native-checks) and [Linux requirements](Desktop/Linux.md).
 
 Run these commands from the repository root. The builds leave the application in the project directory. They do not install a login service or change system shortcuts.
 
@@ -93,7 +98,7 @@ Mac offers **One Public > Global Shortcut** for Command+Shift+B. **Enable Select
 
 Open Ask and try **word count**. This works locally on your selection or the whole draft.
 
-For other requests, set `ONE_PUBLIC_ASSISTANT` to the absolute path of a trusted executable before launch. On Windows use an `.exe`. On Mac you can run the app binary directly from a shell.
+For AI requests, choose a helper that connects to your model and follows the message format below. Set `ONE_PUBLIC_ASSISTANT` to the absolute path of a trusted executable before launch. On Windows use an `.exe`. On Mac you can run the app binary directly from a shell.
 
 ```sh
 ONE_PUBLIC_ASSISTANT=/absolute/path/to/helper ".build/One Public.app/Contents/MacOS/OnePublic"

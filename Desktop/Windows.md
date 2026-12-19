@@ -33,7 +33,9 @@ When distributing cross-built executables, include the notices supplied with the
 
 ## Optional assistant
 
-For other requests, set `ONE_PUBLIC_ASSISTANT` to the absolute path of a trusted helper executable ending in `.exe`. Omit quotes and arguments from its value. Restart One Public after changing settings. The editor runs that exact program directly with no shell or extra arguments. It sends one line of UTF-8 JSON on standard input and reads result events from standard output. The helper runs with your permissions and inherits your environment. It may send or retain information externally. Closing Ask cancels the local process and cannot retract data already delivered.
+AI features require a connection to a model. Choose a [compatible helper](../README.md#optional-assistant) for your local or hosted model. A hosted model needs internet access.
+
+Set `ONE_PUBLIC_ASSISTANT` to the absolute path of a trusted helper executable ending in `.exe`. Omit quotes and arguments from its value. Restart One Public after changing settings. The editor runs that exact program directly with no shell or extra arguments. It sends one line of UTF-8 JSON on standard input and reads result events from standard output. The helper runs with your permissions and inherits your environment. It may send or retain information externally. Closing Ask cancels the local process and cannot retract data already delivered.
 
 The first request includes the prompt and whether a draft and selection are present. A helper can then request writing context, including the **entire draft** and selected text, or app context. For app questions the editor omits the draft. To include Windows source, set `ONE_PUBLIC_SOURCE` to an absolute path to this project root. Only six files in `Desktop` are eligible. They are `Windows.cpp`, `WindowsTools.hpp`, `Windows.rc`, `One.cpp`, `One.hpp` and `Offers.hpp`. The editor displays proposed patches for review. It never builds, runs or installs them.
 
