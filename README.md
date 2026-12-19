@@ -1,4 +1,4 @@
-# One Public
+# One
 
 A native plain text editor for Mac, Windows and Linux. Start typing, close the window and come back later. One Public saves your drafts and their history on this computer. Writing, search, undo and word counts work offline without an account.
 
