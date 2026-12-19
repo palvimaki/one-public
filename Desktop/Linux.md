@@ -1,6 +1,8 @@
 # One Public on Linux
 
-One Public draws and edits text directly with X11 and Xft. A compiler with C++17 support, pkg-config and the system X11 and Xft development headers are required. On Debian the packages are `g++`, `pkg-config`, `libx11-dev` and `libxft-dev`.
+One Public draws and edits text directly with X11 and Xft. Writing, saving, search and word counts work offline.
+
+A compiler with C++17 support, pkg-config and the system X11 and Xft development headers are required. On Debian the packages are `g++`, `pkg-config`, `libx11-dev` and `libxft-dev`.
 
 The Debian 13 x86-64 build needs an X11 or XWayland display, installed fonts, X11, Xft, glibc 2.38 or newer and a C++ runtime providing `GLIBCXX_3.4.32`. On older systems, build from source against the local libraries.
 
@@ -56,7 +58,9 @@ X adds spacing between adjacent nonempty lines. Its count uses Unicode code poin
 
 Press Ctrl+K, type **word count** and press Ctrl+Enter. This works locally on the selection or, if nothing is selected, the whole draft.
 
-For other requests, set `ONE_PUBLIC_ASSISTANT` to the absolute path of a trusted executable. **The program runs with your account permissions and may transmit or store your text.** It starts only when you submit a request. The first call includes your request and whether a draft and selection are present. The helper's classification determines whether a second call includes the full draft and selected text or optional app source.
+AI features require a connection to a model. Choose a [compatible helper](../README.md#optional-assistant) for your local or hosted model. A hosted model needs internet access.
+
+Set `ONE_PUBLIC_ASSISTANT` to the absolute path of a trusted executable. **The program runs with your account permissions and may transmit or store your text.** It starts only when you submit a request. The first call includes your request and whether a draft and selection are present. The helper's classification determines whether a second call includes the full draft and selected text or optional app source.
 
 App requests omit the draft. To share source for these requests, set `ONE_PUBLIC_SOURCE` to the absolute project root or Desktop directory. The editor reads only `Linux.cpp`, `LinuxAgent.hpp`, `Offers.hpp`, `One.cpp` and `One.hpp` from that folder. Review those files before enabling this option.
 
