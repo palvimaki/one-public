@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 cache="${ONE_PUBLIC_CACHE:-${TMPDIR:-/tmp}/one-public-build-$UID}"
 mkdir -p "$cache"
-scratch=$(mktemp -d "$cache/tests.XXXXXXXX")
+scratch=$(CDPATH="" cd -P -- "$cache" && mktemp -d "$PWD/tests.XXXXXXXX")
 trap 'rm -rf "$scratch"' EXIT
 export TMPDIR="$scratch/"
 compile() {
