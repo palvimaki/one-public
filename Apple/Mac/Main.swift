@@ -260,7 +260,7 @@ final class Workspace: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if AXIsProcessTrustedWithOptions([key:true] as CFDictionary) {
             let info = NSAlert()
             info.messageText = "Selection capture is available"
-            info.informativeText = "With the global shortcut enabled, press Command Shift B in another app to bring its selection here."
+            info.informativeText = "With the global shortcut enabled, press Command 1 in another app to bring its selection here."
             info.runModal()
         }
     }

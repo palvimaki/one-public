@@ -57,7 +57,7 @@ extension Workspace {
         restore.submenu = versions
         one.addItem(restore)
         one.addItem(.separator())
-        add(one, "Global Shortcut (⌘⇧B)", "", #selector(toggleShortcut(_:)))
+        add(one, "Global Shortcut (⌘1)", "", #selector(toggleShortcut(_:)))
         one.items.last?.state = shortcut == nil ? .off : .on
         add(one, "Enable Selection Capture…", "", #selector(requestAccess))
         add(one, "Sync Folder…", "", #selector(syncInfo))
