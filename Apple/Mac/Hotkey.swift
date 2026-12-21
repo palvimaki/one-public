@@ -38,7 +38,7 @@ final class OneShortcut {
         }, 1, &spec, Unmanaged.passUnretained(self).toOpaque(), &handler)
         guard installed == noErr else { throw registrationError(installed) }
 
-        let registered = RegisterEventHotKey(UInt32(kVK_ANSI_B), UInt32(cmdKey | shiftKey),
+        let registered = RegisterEventHotKey(UInt32(kVK_ANSI_1), UInt32(cmdKey),
                                              Self.identifier, target, 0, &shortcut)
         guard registered == noErr else {
             if let handler { RemoveEventHandler(handler) }
@@ -49,7 +49,7 @@ final class OneShortcut {
 
     private func registrationError(_ status: OSStatus) -> NSError {
         NSError(domain: NSOSStatusErrorDomain, code: Int(status), userInfo: [
-            NSLocalizedDescriptionKey: "One could not register Command Shift B (\(status))."
+            NSLocalizedDescriptionKey: "One could not register Command 1 (\(status))."
         ])
     }
 
