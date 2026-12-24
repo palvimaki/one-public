@@ -193,6 +193,15 @@ final class Workspace: NSObject, NSApplicationDelegate, NSMenuDelegate {
         page.show()
     }
 
+    func summon() {
+        guard let page = current else {
+            draft(OneShortcut.selectedText())
+            return
+        }
+        if page.window.isMiniaturized { page.window.deminiaturize(nil) }
+        page.show()
+    }
+
     @discardableResult
     func draft(_ text: String?, forceSecond: Bool = false) -> Page? {
         let page: Page
@@ -240,7 +249,7 @@ final class Workspace: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc func quit() { NSApp.terminate(nil) }
 
     private func enableShortcut() throws {
-        let key = OneShortcut { [weak self] text in self?.draft(text) }
+        let key = OneShortcut { [weak self] in self?.summon() }
         try key.register()
         shortcut = key
     }
@@ -260,7 +269,7 @@ final class Workspace: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if AXIsProcessTrustedWithOptions([key:true] as CFDictionary) {
             let info = NSAlert()
             info.messageText = "Selection capture is available"
-            info.informativeText = "With the global shortcut enabled, press Command 1 in another app to bring its selection here."
+            info.informativeText = "When no One window is open, use the enabled global shortcut (Command 1) in another app to start a draft with its selection."
             info.runModal()
         }
     }

@@ -31,6 +31,9 @@ enum VisualTest {
         guard first.editing else { throw Failure("New failed.") }
         let sample = "At the edge of the lake\n\nThe ice began to sing just before sunrise. From the kitchen window I could see a thin line of open water, dark as ink, between the reeds and the island.\n\nFor a minute the whole lake was still.\n\nThen the light came over the trees."
         first.editor.insertText(sample, replacementRange: first.allText)
+        test.summon()
+        guard test.windows.count == 1, test.windows.first === first, first.editor.string == sample
+        else { throw Failure("Command 1 must keep the open draft.") }
         guard first.flush(), let one = first.saved else { throw Failure("Save failed.") }
         try capture(first.surface, "Writing")
         guard first.tools.count == 5, first.tools.last?.toolTip == "Ask One  ⌘K",
@@ -73,6 +76,9 @@ enum VisualTest {
         guard first.editor.string.hasPrefix("By"), try test.library.history(one.id).count == 2 else { throw Failure("Selection replacement failed.") }
         let next = test.draft("Travel notes\nThe train arrives in Helsinki at ten.")!
         let two = next.identity
+        test.summon()
+        guard test.windows.count == 2, next.identity == two, next.editor.string.hasPrefix("Travel notes")
+        else { throw Failure("Command 1 replaced the second draft.") }
         let last = test.draft("A letter to a friend\nFollow the river north.")!
         guard test.windows.count == 2, next === last, test.windows[0] === first,
               try test.library.note(two)?.text.hasPrefix("Travel") == true else { throw Failure("Two window limit failed.") }

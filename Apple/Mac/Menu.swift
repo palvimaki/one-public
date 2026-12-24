@@ -66,7 +66,7 @@ extension Workspace {
         add(one, "Quit One Public", "q", #selector(quit))
         let file = menu("Document")
         add(file, "New", "n", #selector(newDraft))
-        add(file, "Second Window", "2", #selector(second))
+        add(file, "Second Window", "", #selector(second))
         add(file, "Load…", "l", #selector(libraryView))
         add(file, "Import…", "o", #selector(importFile))
         file.addItem(.separator())
