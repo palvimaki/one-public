@@ -5,12 +5,12 @@ import Carbon.HIToolbox
 /// Keep this alive even when the last writing window closes.
 @MainActor
 final class OneShortcut {
-    private let open: (String?) -> Void
+    private let open: () -> Void
     private var handler: EventHandlerRef?
     private var shortcut: EventHotKeyRef?
     private static let identifier = EventHotKeyID(signature: 0x4F507542, id: 1) // OPuB
 
-    init(open: @escaping (String?) -> Void) {
+    init(open: @escaping () -> Void) {
         self.open = open
     }
 
@@ -31,8 +31,7 @@ final class OneShortcut {
                     return OSStatus(eventNotHandledErr)
                 }
                 let owner = Unmanaged<OneShortcut>.fromOpaque(context).takeUnretainedValue()
-                let text = OneShortcut.selectedText()
-                owner.open(text)
+                owner.open()
                 return noErr
             }
         }, 1, &spec, Unmanaged.passUnretained(self).toOpaque(), &handler)
@@ -59,7 +58,7 @@ final class OneShortcut {
     }
 
     // Read before activating One. Never simulate Copy or touch the pasteboard.
-    private static func selectedText() -> String? {
+    static func selectedText() -> String? {
         guard let front = NSWorkspace.shared.frontmostApplication else { return nil }
         guard front.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return nil }
         guard AXIsProcessTrusted() else { return nil }

@@ -56,7 +56,7 @@ The [Linux guide](Desktop/Linux.md) covers library versions, keyboard input, dis
 | Action | Mac | Windows and Linux |
 | --- | --- | --- |
 | New draft | Command+N | Ctrl+N |
-| Second window | Command+2 | Ctrl+2 |
+| Second window | Document > Second Window | Ctrl+2 |
 | Load or search | Command+L | Ctrl+L |
 | Import | Command+O | Ctrl+O |
 | Export text | Command+E | Ctrl+E |
@@ -92,7 +92,7 @@ Turning off sync leaves earlier copies in the shared folder. Keep backups separa
 
 ### Optional global shortcut
 
-On Mac, choose **One Public > Global Shortcut (⌘1)** to start a draft from any app. While enabled, Command+1 can take over shortcuts such as switching to the first browser tab. **Enable Selection Capture** requests Accessibility permission to include selected text in the draft. The [1.1 preview download](https://github.com/palvimaki/one-public/releases/tag/v1.1.0-pre.1) still uses Command+Shift+B.
+On Mac, choose **One Public > Global Shortcut (⌘1)** to bring One forward from any app. If no window is open, Command+1 starts a draft. While enabled, Command+1 can take over shortcuts such as switching to the first browser tab. **Enable Selection Capture** requests Accessibility permission to include selected text only when starting that draft. The [1.1 preview download](https://github.com/palvimaki/one-public/releases/tag/v1.1.0-pre.1) still uses Command+Shift+B.
 
 On Windows and Linux, start the editor with `ONE_PUBLIC_GLOBAL_SHORTCUT=1` to request Ctrl+B. While registered, that shortcut can replace Bold in other programs. A captured selection becomes a saved draft.
 
