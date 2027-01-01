@@ -62,13 +62,13 @@ final class Control: NSButton {
         wantsLayer = true
         layer?.cornerRadius = 9
         if let symbol {
-            let item = symbol == "Ridge" ? NSImage(named: "Ridge")?.copy() as? NSImage :
+            let item = symbol == "Mark" ? NSImage(named: "Mark")?.copy() as? NSImage :
                 NSImage(systemSymbolName: symbol, accessibilityDescription: name)
             item?.isTemplate = true
             image = item
             imagePosition = .imageOnly
             imageScaling = .scaleProportionallyUpOrDown
-            if symbol != "Ridge" {
+            if symbol != "Mark" {
                 symbolConfiguration = .init(pointSize: 16, weight: .regular)
                 imageScaling = .scaleNone
             }
@@ -271,7 +271,7 @@ final class Page: NSObject, NSWindowDelegate, NSTextViewDelegate, NSSearchFieldD
         guard flush() else { return }
         clear()
         button("Close", "xmark") { [weak self] in self?.window.performClose(nil) }
-        let mark = button("Ask One  ⌘K", "Ridge") { [weak self] in self?.prompt() }
+        let mark = button("Ask One  ⌘K", "Mark") { [weak self] in self?.prompt() }
         mark.normal = 0.9; mark.redraw()
         let word = NSTextField(labelWithString: "One Public")
         let serif = NSFont.systemFont(ofSize: 60, weight: .regular).fontDescriptor.withDesign(.serif)
@@ -309,7 +309,7 @@ final class Page: NSObject, NSWindowDelegate, NSTextViewDelegate, NSSearchFieldD
         button("Load  ⌘L", "tray.full") { [weak self] in self?.loadView() }
         button("Document history", "clock.arrow.circlepath") { [weak self] in self?.history() }
         button("Share and export", "square.and.arrow.up") { [weak self] in self?.share() }
-        button("Ask One  ⌘K", "Ridge") { [weak self] in self?.prompt() }
+        button("Ask One  ⌘K", "Mark") { [weak self] in self?.prompt() }
         layout()
         editor.string = note?.text ?? seed
         applyStyle()

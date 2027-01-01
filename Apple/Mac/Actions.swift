@@ -105,7 +105,7 @@ extension Page {
 
     func replyPanel(_ value: String, title: String, insert: Bool) -> NSAlert {
         let panel = NSAlert()
-        panel.icon = NSImage(named: "Ridge")
+        panel.icon = NSImage(named: "Mark")
         panel.messageText = title
         let text = NSTextView(frame: NSRect(x: 0, y: 0, width: 395, height: value.count < 90 ? 68 : 190))
         text.isEditable = false
@@ -153,7 +153,7 @@ extension Page {
     func promptPanel(initial: String = "", includeDraft: Bool = true, clarification: String? = nil) -> (NSAlert, PromptField) {
         let panel = NSAlert()
         panel.messageText = "Ask One"
-        panel.icon = NSImage(named: "Ridge")
+        panel.icon = NSImage(named: "Mark")
         if let clarification {
             panel.informativeText = clarification
         } else if !includeDraft || !editing {

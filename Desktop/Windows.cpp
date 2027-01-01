@@ -41,7 +41,7 @@ constexpr COLORREF paper = RGB(26, 27, 29), ink = RGB(242, 235, 219),
     quiet = RGB(172, 171, 165), dim = RGB(88, 89, 87), raised = RGB(47, 49, 51),
     accent = RGB(235, 193, 139);
 constexpr int limit = 16 * 1024 * 1024;
-enum Control { New = 101, Load, Import, Export, History, Share, Ridge, Minimize, Close, Search, List, Editor };
+enum Control { New = 101, Load, Import, Export, History, Share, Mark, Minimize, Close, Search, List, Editor };
 enum Timer { Save = 1, Refresh, Fade, Sync };
 enum class Page { Start, Write, Find, Versions };
 
@@ -187,7 +187,7 @@ void sync() {
 }
 
 struct Panel;
-HICON ridgeIcon{};
+HICON markIcon{};
 struct Window {
     std::unique_ptr<Panel> panel;
     unsigned long long generation{};
@@ -268,7 +268,7 @@ void Window::create() {
     add(L"BUTTON", Export, BS_OWNERDRAW, L"Export");
     add(L"BUTTON", History, BS_OWNERDRAW, L"History");
     add(L"BUTTON", Share, BS_OWNERDRAW, L"Share");
-    add(L"BUTTON", Ridge, BS_OWNERDRAW, L"Ask");
+    add(L"BUTTON", Mark, BS_OWNERDRAW, L"Ask");
     add(L"BUTTON", Minimize, BS_OWNERDRAW, L"Minimize");
     add(L"BUTTON", Close, BS_OWNERDRAW, L"Close");
     query = add(L"EDIT", Search, ES_AUTOHSCROLL);
@@ -305,7 +305,7 @@ void Window::layout() {
         int left = start ? w / 2 + px((id - New) * 102 - 151) : px(8) + (id - New) * column;
         place(id, visible, left, start ? h / 2 : px(10), (start ? px(98) : column), px(start ? 44 : 36));
     }
-    place(Ridge, true, w - px(126), px(10), px(40), px(36));
+    place(Mark, true, w - px(126), px(10), px(40), px(36));
     place(Minimize, true, w - px(82), px(10), px(34), px(36));
     place(Close, true, w - px(48), px(10), px(34), px(36));
     place(Search, page == Page::Find, x, px(91), width, px(28));
@@ -371,8 +371,8 @@ void Window::draw(DRAWITEMSTRUCT& row) {
             color = RGB(tint(GetRValue(paper), GetRValue(ink)), tint(GetGValue(paper), GetGValue(ink)),
                 tint(GetBValue(paper), GetBValue(ink)));
         }
-        if (row.CtlID == Ridge && ridgeIcon)
-            DrawIconEx(dc, r.left + px(5), r.top + px(3), ridgeIcon, px(30), px(30), 0, nullptr, DI_NORMAL);
+        if (row.CtlID == Mark && markIcon)
+            DrawIconEx(dc, r.left + px(5), r.top + px(3), markIcon, px(30), px(30), 0, nullptr, DI_NORMAL);
         else label(dc, r, ui, color, s, DT_CENTER);
         if (row.itemState & ODS_FOCUS) DrawFocusRect(dc, &r);
     }
@@ -560,7 +560,7 @@ void Window::action(int id) {
     case History: if (page == Page::Write && save()) show(Page::Versions); break;
     case Import: files(false); break;
     case Export: if (page == Page::Write) files(true); break;
-    case Share: case Ridge: toolsPanel(id); break;
+    case Share: case Mark: toolsPanel(id); break;
     case Minimize: ShowWindow(hwnd, SW_MINIMIZE); break;
     case Close: SendMessageW(hwnd, WM_CLOSE, 0, 0); break;
     }
@@ -794,7 +794,7 @@ bool keys(Window& view, WPARAM key) {
         switch (key) {
         case 'K':
         case 'J':
-        case 'R': view.toolsPanel(Ridge); return true;
+        case 'R': view.toolsPanel(Mark); return true;
         case 'P': view.toolsPanel(Share); return true;
         case 'N': fresh(); return true;
         case 'B': capture(view.hwnd, false); return true;
@@ -842,11 +842,11 @@ int run() {
     auto resource = FindResourceW(module, MAKEINTRESOURCEW(201), RT_RCDATA);
     if (resource) {
         auto png = static_cast<BYTE*>(LockResource(LoadResource(module, resource)));
-        if (png) ridgeIcon = CreateIconFromResourceEx(png, SizeofResource(module, resource),
+        if (png) markIcon = CreateIconFromResourceEx(png, SizeofResource(module, resource),
             TRUE, 0x30000, 72, 72, LR_DEFAULTCOLOR);
     }
     WNDCLASSW cls{};
-    cls.hIcon = ridgeIcon;
+    cls.hIcon = markIcon;
     cls.hInstance = GetModuleHandleW(nullptr);
     cls.lpfnWndProc = Window::proc;
     cls.lpszClassName = windowClass;
@@ -888,7 +888,7 @@ int run() {
     if (enabled && !bindingFailed) UnregisterHotKey(nullptr, 1);
     sync();
     DeleteObject(background);
-    if (ridgeIcon) DestroyIcon(ridgeIcon);
+    if (markIcon) DestroyIcon(markIcon);
     return 0;
 }
 } // namespace
