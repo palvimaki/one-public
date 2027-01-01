@@ -12,7 +12,7 @@ app="$stage/One Public.app"
 res="$app/Contents/Resources"
 mkdir -p "$res/Source/Apple" "$app/Contents/MacOS"
 cp Apple/Mac/Info.plist "$app/Contents/"
-cp Apple/Assets/Ridge.png "$res/"
+cp Apple/Assets/Mark.png "$res/"
 for folder in Mac Shared Assets; do
     mkdir -p "$res/Source/Apple/$folder"
     for src in "Apple/$folder/"*.{swift,png,plist,entitlements}; do

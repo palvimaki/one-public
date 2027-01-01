@@ -332,24 +332,15 @@ void drawField(Pane &p) {
         label(x+140, y+32, title, ink, body);
     }
 }
-// Traced from Apple/Assets/Ridge.png, in the original 1250-pixel coordinates.
-void ridgeMark(Pixmap pix, int x, int y, const XftColor &c) {
+// The outline of Apple/Assets/Mark.png: a 1 with its faint reflection above it.
+void oneMark(Pixmap pix, int x, int y, const XftColor &c, const XftColor &faint) {
     auto gc = DefaultGC(d,screen);
-    XSetForeground(d,gc,c.pixel);
-    auto polygon = [&](initializer_list<XPoint> points, bool mirror) {
-        vector<XPoint> scaled;
-        for (auto pt : points) {
-            int u = mirror ? 1250-pt.x : pt.x;
-            scaled.push_back({short(x+(u-193)*26/864),short(y+(pt.y-210)*26/864)});
-        }
-        XFillPolygon(d,pix,gc,scaled.data(),int(scaled.size()),Convex,CoordModeOrigin);
-    };
-    for (bool mirror : {false,true}) {
-        polygon({{572,210},{597,584},{492,748},{469,728},{413,536}},mirror);
-        polygon({{392,576},{412,598},{466,802},{380,950},{345,920},{284,840},{285,798}},mirror);
-        polygon({{193,985},{268,830},{283,846},{364,985}},mirror);
+    for (bool up : {true,false}) {
+        vector<XPoint> points{{0,3},{4,0},{6,0},{6,18},{4,18},{4,3},{0,6}};
+        for (auto &pt : points) pt = {short(x+10+pt.x),short(up ? y+18-pt.y : y+19+pt.y)};
+        XSetForeground(d,gc,up ? faint.pixel : c.pixel);
+        XFillPolygon(d,pix,gc,points.data(),int(points.size()),Nonconvex,CoordModeOrigin);
     }
-    polygon({{486,985},{625,792},{765,985}},false);
 }
 bool applicable(const Pane &p) {
     return p.preview == Suggestion && p.original.text == p.requested;
@@ -371,7 +362,7 @@ void draw(Pane &p) {
             if (applicable(p)) label(r-149,34,"Apply",ink);
             label(r-78,34,"Back",ink);
         } else if (p.page == Home || p.page == Write) {
-            ridgeMark(pix,x,15,level == 6 ? gold : chrome);
+            oneMark(pix,x,4,level == 6 ? gold : chrome,fade[min<long>(level,2)]);
             if (p.page == Write && p.w >= 510) label(x+42,34,"Share",chrome);
         } else label(x,34,"One Public",gold);
         if (!p.preview && (p.page == Write || p.page == Load)) {

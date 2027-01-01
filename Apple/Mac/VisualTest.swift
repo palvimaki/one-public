@@ -37,7 +37,7 @@ enum VisualTest {
         guard first.flush(), let one = first.saved else { throw Failure("Save failed.") }
         try capture(first.surface, "Writing")
         guard first.tools.count == 5, first.tools.last?.toolTip == "Ask One  ⌘K",
-              first.tools.last?.image != nil else { throw Failure("Expected one Ridge Mark.") }
+              first.tools.last?.image != nil else { throw Failure("Expected one One mark.") }
         func waitFor(_ condition: () -> Bool) -> Bool {
             let deadline = Date().addingTimeInterval(4)
             while !condition() && Date() < deadline {
@@ -49,7 +49,7 @@ enum VisualTest {
         first.tools.last?.performClick(nil)
         guard waitFor({ first.window.attachedSheet != nil }), let prompt = first.window.attachedSheet,
               let form = prompt.contentView, let field = views(form).compactMap({$0 as? PromptField}).first
-        else { throw Failure("The Ridge Mark did not open the prompt.") }
+        else { throw Failure("The One mark did not open the prompt.") }
         field.string = "howmany words in this"
         try capture(form, "Ask")
         field.submit?()
@@ -127,7 +127,7 @@ enum VisualTest {
         guard test.windows.isEmpty else { throw Failure("Close failed.") }
         let restart = try Library(root: root, sync: nil)
         guard try restart.history(one.id).count >= 3, try restart.search("").count == 3 else { throw Failure("Reopen test failed.") }
-        print("PASS start, edit, save, single Ridge, read-only answer, cancel and apply suggestion, third request, history, load, reopen, bad and good changes, share formats, resize, persistent undo, redo, close")
+        print("PASS start, edit, save, single mark, read-only answer, cancel and apply suggestion, third request, history, load, reopen, bad and good changes, share formats, resize, persistent undo, redo, close")
     }
 }
 

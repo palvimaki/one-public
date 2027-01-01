@@ -340,7 +340,7 @@ void Window::toolsPanel(int mode) {
     panel->draftOpen = page == Page::Write;
     if (panel->draftOpen) {
         panel->snapshot = richText(edit);
-        if (mode == Ridge) SendMessageW(edit, EM_EXGETSEL, 0, LPARAM(&panel->target));
+        if (mode == Mark) SendMessageW(edit, EM_EXGETSEL, 0, LPARAM(&panel->target));
     }
     if (!CreateDialogParamW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(202), hwnd, Panel::proc, LPARAM(panel.get())))
         throw std::runtime_error("Cannot open this panel.");

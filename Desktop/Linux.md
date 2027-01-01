@@ -33,7 +33,7 @@ Choose **New** or start typing. **Load** opens recent drafts. Drag the top strip
 | Select and copy a word, line, paragraph or everything | Click 2, 3, 4 or 5 times |
 | Open X and WhatsApp previews | Share or Ctrl+P |
 | Switch preview and copy selected text | Tab, then Ctrl+C |
-| Open the prompt | Ridge Mark, Ctrl+K or Ctrl+J |
+| Open the prompt | One mark, Ctrl+K or Ctrl+J |
 | Review a reply | Ctrl+R |
 | Return to writing | Esc |
 
